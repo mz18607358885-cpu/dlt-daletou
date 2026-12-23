@@ -2,7 +2,7 @@
 // 策略:网络优先 + 缓存兜底
 // 缓存关键静态资源,支持离线访问
 
-const CACHE_VERSION = 'dlt-pwa-v2';
+const CACHE_VERSION = 'dlt-pwa-v3';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -25,9 +25,16 @@ const PRECACHE_URLS = [
 
 self.addEventListener('install', (event) => {
   console.log('[SW] Install');
+  // 逐个添加并容忍单个失败：某个 URL 404 时不能整体 install 失败
+  // （cache.addAll 遇到任意 404 会 reject，SW 就永远装不上）
   event.waitUntil(
     caches.open(STATIC_CACHE)
-      .then(cache => cache.addAll(PRECACHE_URLS))
+      .then(cache => Promise.all(
+        PRECACHE_URLS.map(url =>
+          cache.add(new Request(url, { cache: 'reload' }))
+            .catch(err => console.warn('[SW] precache skip', url, err))
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -79,6 +86,24 @@ self.addEventListener('fetch', (event) => {
             return cached || caches.match('./index.html');
           });
         })
+    );
+    return;
+  }
+
+  // 数据文件(开奖数据等):网络优先,失败回退缓存
+  // 不能缓存优先 —— 静态预缓存是首次安装时的快照,
+  // 否则老用户会一直看到安装那天的旧开奖数据,永远等不到新一期
+  if (url.pathname.endsWith('/data/history.json') || url.pathname.includes('/data/')) {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(RUNTIME_CACHE).then(cache => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then(cached => cached || new Response('Offline', { status: 503 })))
     );
     return;
   }
