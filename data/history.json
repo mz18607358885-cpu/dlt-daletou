@@ -2204,21 +2204,36 @@
         5,
         12
       ]
+    },
+    {
+      "期号": "26148",
+      "开奖日期": "2026-12-26",
+      "前区": [
+        4,
+        10,
+        23,
+        28,
+        33
+      ],
+      "后区": [
+        4,
+        9
+      ]
     }
   ],
   "nextDraw": {
-    "期号": "26148",
-    "开奖日期": "2026-12-26",
+    "期号": "26149",
+    "开奖日期": "2026-12-28",
     "前区": null,
     "后区": null
   },
   "meta": {
     "source": "lottery.gov.cn (cross-verified: 官方 API webapi.sporttery.cn getHistoryPageListV1 gameNo=85 + 500.com)",
-    "fetchedAt": "2026-12-23T13:43:01.215Z",
-    "totalDraws": 147,
+    "fetchedAt": "2026-12-26T13:41:41.527Z",
+    "totalDraws": 148,
     "note": "GitHub Actions 自动更新",
     "firstDraw": "26001",
-    "lastDraw": "26147",
-    "nextDraw": "26148"
+    "lastDraw": "26148",
+    "nextDraw": "26149"
   }
 }
