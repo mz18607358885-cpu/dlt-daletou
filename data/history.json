@@ -2249,21 +2249,36 @@
         8,
         9
       ]
+    },
+    {
+      "期号": "27001",
+      "开奖日期": "2027-01-02",
+      "前区": [
+        5,
+        15,
+        16,
+        33,
+        34
+      ],
+      "后区": [
+        8,
+        10
+      ]
     }
   ],
   "nextDraw": {
-    "期号": "27001",
-    "开奖日期": "2027-01-02",
+    "期号": "27002",
+    "开奖日期": "2027-01-04",
     "前区": null,
     "后区": null
   },
   "meta": {
     "source": "lottery.gov.cn (cross-verified: 官方 API webapi.sporttery.cn getHistoryPageListV1 gameNo=85 + 500.com)",
-    "fetchedAt": "2026-12-30T13:43:37.950Z",
-    "totalDraws": 150,
+    "fetchedAt": "2027-01-02T13:40:34.862Z",
+    "totalDraws": 151,
     "note": "GitHub Actions 自动更新",
     "firstDraw": "26001",
-    "lastDraw": "26150",
-    "nextDraw": "27001"
+    "lastDraw": "27001",
+    "nextDraw": "27002"
   }
 }
